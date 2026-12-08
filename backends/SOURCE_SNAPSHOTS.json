@@ -1,0 +1,66 @@
+{
+  "object-gripper": {
+    "original_package": "conditional_trajectory",
+    "checkpoint_schema": 1,
+    "python_files": {
+      "audit_cache.py": "26a4c3e25e75165ffa8ee1084e62f4a9a77f891be6411a4f2cbfbe98e98171be",
+      "common.py": "fffc0744c475237e54381a874da971bf6844a2e377e1c21549bc9be9c9327987",
+      "data.py": "ac6a4709decb6805142671584204a8642b74c8ce242372d12475dc9bea550af7",
+      "engine.py": "5b021fbda8f21f5cf3d974b4509f05cd37c8b59a7011d7e7e73ec38dfc48def8",
+      "model.py": "1c1e74c74ba73de97e362d1ba48f09107dfd1c040746c0a1782ef630799cdd5d",
+      "objectives.py": "57a5afb86e395a07e51299d342d2163532b008507256d7e0029fde91f95b67f4",
+      "predict.py": "6f1800f29b7850c36c39c1b30ec7851d62010526b32bed8ee7d9aed5b2fe94af",
+      "run.py": "6b09e0c22a823683df2d74d074f2532718283b5daebfcac021daab44abc139f8",
+      "test_audit_cache.py": "b424cb1faa132ec6ef7109f06169bb0eaa06ad6e23dba65bf9216be873491897",
+      "test_pipeline.py": "c74f28cb4b15fad8eccaa2c1c9b06618e9703724bf27e96947d19bf0557f0525",
+      "text.py": "b25a0195c00424f942409a6f34ae4e6dba7f9777d9622fba60e961802dfbc606",
+      "visualize.py": "691da5ebf428aa1f148f70434814dba4c18c44ab4d23c2bd24c668adabe31393"
+    },
+    "code_sha256": "c59dade59495341899d26e6214f5605e77b84a1ddf8492511536e62633978420",
+    "source_files_modified": false
+  },
+  "joint-context": {
+    "original_package": "conditional_trajectory_context",
+    "checkpoint_schema": 2,
+    "python_files": {
+      "audit_cache.py": "e5d8c0df4a98856076c874a81b10c560c900d17a2660bfe460e696d1545fcad1",
+      "common.py": "fffc0744c475237e54381a874da971bf6844a2e377e1c21549bc9be9c9327987",
+      "context_data.py": "b4057b38de3de4ccf33ff430525805aeadcae53a5798f48eee7beda4b5c3f8ee",
+      "data.py": "312d4d113109167e85d97f1459c5ff134d66dc7026189e719fa50e8c4ce13950",
+      "engine.py": "574d6ca221dc5de25a98bb1695e91aad1ae546bdb18f3d64717c3ea99b2f3993",
+      "loss_logging.py": "295d39a30f0f7dcb720d8444f837e16a1005de68b0b3c8e3dc6a58aea3da4304",
+      "model.py": "e923967ec73b0a08abd31e0bbd76eddcb154729e3735ccf61f969e881b8c85bf",
+      "objectives.py": "365e4c29f5dcc415ca70d61166ccea46c627576c9fccea2c22dc867b7f49f185",
+      "predict.py": "83fd9559151e65c4d93a677e6451db3ee903e65ff926597d1f61da7adc5e2716",
+      "run.py": "b8ef16108edb940f1940335d2f078abe0b2a7d7d3168f3d6654bf9232647b7e0",
+      "test_context_training.py": "2e21ce4f7cc1e3993805f1c0a51be2620e2ef1124165a8164c7a7f2dfce18de4",
+      "text.py": "b25a0195c00424f942409a6f34ae4e6dba7f9777d9622fba60e961802dfbc606",
+      "visualize.py": "3b5d5716c8a7e75e8c58d95b970422e811843837ef24da49a405fb85dff1e994"
+    },
+    "code_sha256": "49dbf2a0c7fdba4cb59add8e51f630d9c199db72772cb05f7ad444f7853f148f",
+    "source_files_modified": false
+  },
+  "static-context": {
+    "original_package": "conditional_trajectory_static_context",
+    "checkpoint_schema": 3,
+    "python_files": {
+      "audit_cache.py": "e5d8c0df4a98856076c874a81b10c560c900d17a2660bfe460e696d1545fcad1",
+      "common.py": "fffc0744c475237e54381a874da971bf6844a2e377e1c21549bc9be9c9327987",
+      "context_data.py": "b4057b38de3de4ccf33ff430525805aeadcae53a5798f48eee7beda4b5c3f8ee",
+      "data.py": "312d4d113109167e85d97f1459c5ff134d66dc7026189e719fa50e8c4ce13950",
+      "engine.py": "d1ebe05c2560edaa5e327283edc3eae2512fbcbec1e137dfbba090459f04afe0",
+      "loss_logging.py": "f21de3a3b13040dcfced228406482e05fdfec87232785e97368eecfbad617bfe",
+      "make_package.py": "dd943d38a3428f6cbe91881efb34ff266d2ac545df2591481d692c1b1df1b13e",
+      "model.py": "a6ed117e35df0f71c3b75cd1427a5e0faf2337f0f8066046279c1a0bf1c0290a",
+      "objectives.py": "ca2e0a88ad24dacca59a5a96833fdd418ecb7ead67f3104c9e49524b863d11ee",
+      "predict.py": "682ed54997789fb746ba2fb34690eaba9781f6af6b32243483fbd401fa831989",
+      "prepare.py": "f8a6c5662e8ef90c32dbed30216ee0a54ee8cb6732700f3a8b26d8b5077da03f",
+      "run.py": "5a86ee71efc535811b283d7141a6992a22fd58b06551c34db9b37a420782f3f4",
+      "test_static_context.py": "358ae11b8c2626c605aaa53df7ad261abdfcfea8fb234c3abfed533bfd821077",
+      "text.py": "b25a0195c00424f942409a6f34ae4e6dba7f9777d9622fba60e961802dfbc606",
+      "visualize.py": "f251c5bbf14bf501f00992bd1118db041b558599079851756b2f8152c7b6f66a"
+    },
+    "code_sha256": "c8e57a7d6f03047791621fe2842941657619ac0dfdd4ce1eeedaa7087f2e4580",
+    "source_files_modified": false
+  }
+}

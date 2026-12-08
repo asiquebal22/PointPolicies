@@ -1,0 +1,8 @@
+{
+  "original_code_sha256": "0cfd5af430c6e03103f4d675c21442966138efa2751724608a6b2293377cfd9b",
+  "updated_code_sha256": "c59dade59495341899d26e6214f5605e77b84a1ddf8492511536e62633978420",
+  "scope": "Incremental audit and instruction caches; duplicate NPZ decompression removed; model/loss/optimizer and accepted-record numerical outputs preserved.",
+  "compatible_prior_code_sha256": [
+    "36270734bc80381d932d5a57955a51eea50bbe3b782a9b4ab2a2df0852637289"
+  ]
+}

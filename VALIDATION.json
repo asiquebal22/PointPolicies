@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-08",
+  "scope": "Offline CPU software validation on synthetic records; no model-quality or grasp-success claim",
+  "result": "passed",
+  "suites": {
+    "portable_launcher": 7,
+    "object_gripper_regressions": 31,
+    "joint_context_regressions": 2,
+    "static_context_regressions": 7,
+    "portable_train_evaluate_predict_plot_resume": 1
+  },
+  "checks": [
+    "All 40 imported Python files byte-identical to source packages",
+    "Checkpoint source identities retained",
+    "Partial-label masking and original-only examples retained",
+    "Initial-only inputs and future-label isolation",
+    "Tiny training/checkpoint/resume/evaluation workflow",
+    "HTML prediction visualization and per-role loss PNG",
+    "Source-clock overlay and moving-camera projection with FFmpeg compatibility adapter",
+    "Staged repository excludes data, checkpoints, credentials and local environments"
+  ],
+  "environment": {
+    "python": "3.11.18",
+    "system": "Darwin",
+    "architecture": "arm64",
+    "packages": {
+      "torch": "2.7.1",
+      "numpy": "2.4.6",
+      "pillow": "11.3.0",
+      "transformers": "4.57.6",
+      "huggingface-hub": "0.36.2",
+      "plotly": "6.9.0",
+      "opencv-python": "5.1.0.95",
+      "matplotlib": "3.11.2"
+    },
+    "ffmpeg": "9.0.1"
+  },
+  "limitations": [
+    "No CUDA training or real-corpus audit performed as part of repository setup",
+    "GitHub Actions workflow added but not yet executed remotely",
+    "No trained weights or simulator assets included",
+    "Grasp/action experiments remain outside this snapshot"
+  ]
+}

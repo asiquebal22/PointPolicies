@@ -1,0 +1,9 @@
+# Select a CUDA-appropriate PyTorch build separately on GPU machines.
+torch>=2.2,<3
+numpy>=1.23,<3
+pillow>=9.1
+transformers>=4.43,<5
+huggingface-hub>=0.23,<1
+plotly>=5,<7
+opencv-python-headless>=4.10,<6
+matplotlib>=3.7,<4

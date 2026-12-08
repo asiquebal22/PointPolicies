@@ -1,0 +1,6 @@
+# Checkpoint identity depends on exact Python bytes; keep LF across platforms.
+*.py text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.txt text eol=lf
