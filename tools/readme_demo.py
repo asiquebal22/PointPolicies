@@ -25,6 +25,20 @@ def pack(args):
     folder = Path(args.prediction).expanduser().resolve()
     report = json.loads((folder / 'prediction.json').read_text())
     row = report['source']
+    membership = None
+    if args.require_split:
+        if row.get('split') != args.require_split:
+            raise ValueError(f"Requested {args.require_split} split; saved forecast is {row.get('split')!r}")
+        frozen = Path(report['checkpoint']).expanduser().parent / 'frozen_manifest.json'
+        corpus = json.loads(frozen.read_text())['records']
+        matches = [r for r in corpus if (r['dataset'],r['video_id']) == (row['dataset'],row['video_id'])]
+        if len(matches) != 1 or matches[0]['split'] != args.require_split:
+            raise ValueError('Example is not uniquely present in the requested split of this checkpoint run')
+        for field in ('instruction','record_sha256','initial_image_sha256'):
+            if row.get(field) != matches[0].get(field):
+                raise ValueError(f'Saved example differs from the frozen corpus: {field}')
+        membership = dict(verified=True,split=args.require_split,frozen_manifest_sha256=sha256(frozen),
+                          method='unique dataset/video identity, split and source fields matched to checkpoint run frozen manifest')
     if not row.get('video'):
         raise ValueError('This forecast has no matching recorded video; initial-only forecasts cannot supply a demonstration.')
     video = Path(row['video']).expanduser()
@@ -50,7 +64,8 @@ def pack(args):
         video_times_s=video_times, source_video_sha256=sha256(video),
         prediction_sha256=sha256(folder / 'prediction.npz'),
         predictions_modified=False, left_panel='original recorded source video',
-        right_panel='saved model-predicted point trajectories; no action execution')
+        right_panel='saved model-predicted point trajectories; no action execution',
+        split_membership=membership)
     output = Path(args.output).expanduser()
     if output.exists():
         raise FileExistsError(f'Refusing to overwrite {output}')
@@ -191,9 +206,11 @@ def render(args):
                     x+=int(panel/4)
                 draw.text((16,height+54),f'{relative[sample]:.2f} s after saved anchor | source frame {target}',font=font,fill='#c0cadc')
                 short=metadata['instruction']
-                while draw.textlength(short,font=font)>args.width-32:
+                source_label=f"{metadata['dataset']} / {metadata.get('split') or 'split unknown'}"
+                if metadata['dataset']=='molmospaces':source_label+=' (simulated)'
+                while draw.textlength(source_label+' | '+short,font=font)>args.width-32:
                     short=short[:-4]+'...'
-                draw.text((16,height+83),short,font=font,fill='#e6edf9')
+                draw.text((16,height+83),source_label+' | '+short,font=font,fill='#e6edf9')
                 frames.append(frame)
         finally:
             cap.release();plt.close(fig)
@@ -219,6 +236,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     sub=parser.add_subparsers(dest='command',required=True)
     p=sub.add_parser('pack');p.add_argument('--prediction',required=True);p.add_argument('--output',required=True)
+    p.add_argument('--require-split',choices=('train','validation','test'),help='Verify membership against the checkpoint run frozen manifest before export')
     r=sub.add_parser('render');r.add_argument('--bundle',required=True);r.add_argument('--output',required=True)
     r.add_argument('--fps',type=int,default=10);r.add_argument('--width',type=int,default=1000)
     args=parser.parse_args()

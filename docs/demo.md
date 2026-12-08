@@ -17,12 +17,17 @@ Run on the machine containing the saved forecast **and its original video/record
 ```bash
 python tools/readme_demo.py pack \
   --prediction /full/path/to/saved/prediction_folder \
+  --require-split train \
   --output "$HOME/PointPolicies_demo.zip"
 ```
 
 The folder must contain `prediction.npz` and `prediction.json`; the latter identifies
 the original recorded video and point record. Source hashes are checked where
 available. Initial-only forecasts without a recorded demonstration are rejected.
+`--require-split train` additionally verifies the dataset/video identity, source
+fields, and split against the checkpoint run's `frozen_manifest.json`. A folder
+name such as `training_example_checks` alone is not treated as proof of membership.
+The source and split are displayed in the animation and retained in its JSON.
 
 The ZIP contains exactly three files: the original video, saved point prediction,
 and a small source/timing manifest. It does not package model weights, full training
