@@ -30,3 +30,7 @@ config.local.json
 configs/*.local.json
 .coverage
 htmlcov/
+
+# Selected public demonstration only.
+!docs/media/pointpolicies_demo.mp4
+.matplotlib_cache/

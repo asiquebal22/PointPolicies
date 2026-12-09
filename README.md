@@ -12,6 +12,23 @@ are not part of this initial repository snapshot. Predicted trajectories are not
 automatically successful demonstrations. This release does not take candidate robot
 actions as inputs or establish action-conditioned physical simulation.
 
+## Demonstration
+
+![Initial observation, predicted point trajectories, recorded demonstration, and predicted-action MuJoCo rollout](docs/media/pointpolicies_demo.gif)
+
+**Instruction:** “Pick up the timekeeper and place it in or on the tan ashtray.”
+
+A verified **MolmoSpaces training example**, starting at the original frame 0.
+Top: original initial image and instruction; saved joint point forecasts.
+Bottom: original simulated demonstration; predicted commands executed in a
+reconstructed MuJoCo scene. This uses an **experimental phase-balanced joint
+action/trajectory checkpoint**; the released trajectory backends are listed below.
+
+[Watch the MP4](docs/media/pointpolicies_demo.mp4) ·
+[Example provenance](docs/media/pointpolicies_demo.json) ·
+[Rendering details](docs/demo.md#four-panel-homepage-demo) ·
+[Source dataset: MolmoMotion-1M](https://huggingface.co/datasets/allenai/molmo-motion-1m)
+
 ## Models
 
 | `--model` | Predicted motion | Scene context | Existing checkpoint schema |
@@ -181,6 +198,6 @@ Auditing checks structural integrity and identity; it does not establish physica
 accuracy. See [research status](docs/status.md) before interpreting results.
 
 This is independently developed research code, not the official PointWAM or PointWorld
-implementation. No trained weights, simulator assets, recordings, credentials, or
-personal runtime configurations are distributed. Software licensing and formal paper
+implementation. Apart from the selected demonstration clip above, no recordings, trained weights,
+simulator assets, credentials, or personal runtime configurations are distributed. Software licensing and formal paper
 citation metadata are pending author review; no third-party data rights are granted.
