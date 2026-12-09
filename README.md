@@ -14,7 +14,7 @@ actions as inputs or establish action-conditioned physical simulation.
 
 ## Demonstration
 
-![Initial observation, predicted point trajectories, recorded demonstration, and predicted-action MuJoCo rollout](docs/media/pointpolicies_demo.gif)
+![Initial observation, predicted point trajectories, recorded demonstration, and predicted-action MuJoCo rollout](docs/media/pointpolicies_demo.gif?v=2)
 
 **Instruction:** “Pick up the timekeeper and place it in or on the tan ashtray.”
 

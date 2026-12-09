@@ -39,7 +39,10 @@
   "display_fps": 8,
   "display_frames": 129,
   "display_width": 1000,
-  "display_height": 1042,
+  "display_height": 856,
+  "panel_media_aspect": "16:9",
+  "panel_title_band_px": 26,
+  "panel_title_alignment": "centered immediately above top-aligned media",
   "selected_native_source_frame_indices": [
     0,
     2,
@@ -629,8 +632,8 @@
   },
   "recorded_control_passed": false,
   "predicted_pick_place_succeeded": true,
-  "gif_sha256": "56a9206de834fcefca55dc84cd532288253294e072598183057cbfc0fccd5592",
-  "mp4_sha256": "97c1a1c55297b2b81d3e9945e89528c9c69970f88c97092d01183420493a6eb0",
+  "gif_sha256": "cc684c3e0f6d9d9ca8ee608dced303e9891209ba507af6d385f8a9c57b57546f",
+  "mp4_sha256": "f1a9824e7e5e7a46aaa3b45b38fb646c0f339fb9448e6760b64984009c644ed6",
   "gif_width": 800,
   "gif_optimization": "128-color palette from changing pixels; spatial scale only; no temporal resampling"
 }

@@ -112,12 +112,12 @@ def main():
         if not ok:raise RuntimeError('Cannot decode original frame zero')
         original_initial=Image.fromarray(cv2.cvtColor(image,cv2.COLOR_BGR2RGB));original.set(cv2.CAP_PROP_POS_FRAMES,0)
         width=a.width;width+=width%2;gap=20;margin=24;panel=(width-2*margin-gap)//2
-        image_height=int(panel*3/4);header=100;title_height=32;caption_height=58;row_height=title_height+image_height+caption_height
+        image_height=int(panel*9/16);header=100;title_height=26;caption_height=58;row_height=title_height+image_height+caption_height
         height=header+row_height*2+64;height+=height%2
         background='#ffffff';text='#1f2328';secondary='#59636e';edge='#d1d9e0'
         font_path=font_manager.findfont('DejaVu Sans')
         font=ImageFont.truetype(font_path,14);small=ImageFont.truetype(font_path,12)
-        heading=ImageFont.truetype(font_path,16);brand=ImageFont.truetype(font_path,25)
+        heading=ImageFont.truetype(font_path,18);brand=ImageFont.truetype(font_path,25)
         colors=['#c13585','#007c91','#b46500','#64748b'];names=['Object','Gripper','Context','Surface']
         fig=plt.figure(figsize=(panel/100,image_height/100),dpi=100,facecolor=background)
         ax=fig.add_subplot(projection='3d',facecolor=background)
@@ -148,7 +148,7 @@ def main():
             '-r',str(a.fps),'-i','-','-an','-c:v','libx264','-threads','1','-crf','20','-pix_fmt','yuv420p','-movflags','+faststart',str(mp4)],stdin=subprocess.PIPE)
         def paste(canvas,picture,left,top):
             picture=ImageOps.contain(picture,(panel,image_height))
-            canvas.paste(picture,(left+(panel-picture.width)//2,top+(image_height-picture.height)//2))
+            canvas.paste(picture,(left+(panel-picture.width)//2,top))
         def wrap(draw,message,left,top,max_width,font_value):
             line=''
             for word in message.split():
@@ -177,7 +177,7 @@ def main():
                 draw.text((margin,75),f"MolmoSpaces · {m['split']} example · simulated demonstration",font=small,fill=secondary)
                 lefts=[margin,margin+panel+gap];tops=[header,header+row_height]
                 titles=['Initial frame + instruction','Predicted joint point trajectories','Recorded demonstration','Predicted-action rollout in MuJoCo']
-                for j,title in enumerate(titles):draw.text((lefts[j%2],tops[j//2]),title,font=heading,fill=text)
+                for j,title in enumerate(titles):draw.text((lefts[j%2]+panel/2,tops[j//2]),title,font=heading,fill=text,anchor='mt')
                 paste(frame,original_initial,lefts[0],tops[0]+title_height)
                 paste(frame,plot,lefts[1],tops[0]+title_height)
                 paste(frame,Image.fromarray(cv2.cvtColor(source_frame,cv2.COLOR_BGR2RGB)),lefts[0],tops[1]+title_height)
@@ -216,6 +216,7 @@ def main():
             layout=['original initial frame + exact instruction','saved predicted 3D point trajectories',
                     'original dataset demonstration video','actual predicted-action MuJoCo replay'],
             display_fps=a.fps,display_frames=len(display),display_width=width,display_height=height,
+            panel_media_aspect='16:9',panel_title_band_px=title_height,panel_title_alignment='centered immediately above top-aligned media',
             selected_native_source_frame_indices=source_indices.tolist(),selected_native_prediction_indices=point_indices.tolist(),
             selected_native_replay_frame_indices=replay_indices.tolist(),display_times_s=display.tolist(),
             source_encoded_average_fps=native_fps,source_clock='saved dataset video_times_s indexed by original frame identity',
